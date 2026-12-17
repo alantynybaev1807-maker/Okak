@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Маленькая Колумбия — кофейня на Толе би, 72</title>
+<meta name="description" content="Сайт кофейни «Маленькая Колумбия»: меню с ценами в тенге, корзина с заказом через WhatsApp, адрес и ссылки на 2ГИС.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e3d6;--card:#f5f1e8;--ink:#2b241d;--mute:#6d6254;--green:#1f4a3a;--on:#fff;--sun:#f2bd1d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1713;--card:#262019;--ink:#eee6d8;--mute:#b0a392;--green:#7fbf9f;--on:#10201a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1b1713;--card:#262019;--ink:#eee6d8;--mute:#b0a392;--green:#7fbf9f;--on:#10201a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'PT Serif',Georgia,serif}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.1;margin:0 0 16px}h2{font-size:2.2rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:18px;overflow-x:auto;padding:14px 5%;white-space:nowrap}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+a{color:var(--green)}nav a{text-decoration:none;font-family:Oswald,sans-serif}
+section,header{padding:48px 5%;max-width:1100px;margin:auto}
+h1{font-size:clamp(3rem,13vw,7.5rem);text-transform:uppercase}
+.flag{height:10px;background:linear-gradient(var(--sun) 50%,#1c4587 50% 75%,#b8262f 75%);margin:20px 0}
+.btn{display:inline-block;background:var(--green);color:var(--on);border:0;border-radius:6px;padding:11px 18px;font:500 1rem Oswald,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}.btn:active{transform:scale(.95)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.item{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:130px;display:grid;place-items:center;font-size:3rem;background:#5a4130;width:100%;object-fit:cover}
+.in{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}.in h3,.in p{margin:0}.in p{color:var(--mute);flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{border:1px solid var(--green);background:none;color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;cursor:pointer}.tabs button.on{background:var(--green);color:var(--on)}
+table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px dotted var(--mute)}td+td{text-align:right;white-space:nowrap}th{text-align:left;padding-top:20px;font-family:Oswald,sans-serif}
+.float{position:fixed;right:14px;bottom:0;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:12px;width:min(480px,94vw);max-height:85vh;padding:20px}
+input,textarea{width:100%;font:inherit;padding:9px;margin:5px 0;background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:6px}label input{width:auto}
+.line{border-bottom:1px solid var(--mute);padding:8px 0}
+</style>
+</head>
+<body>
+<nav><a href="#home">Главная</a><a href="#menu">Меню</a><a href="#drinks">Напитки</a><a href="#top">Популярное</a><a href="#price">Прайс</a><a href="#reviews">Отзывы</a><a href="#map">Как добраться</a><a href="#contacts">Контакты</a></nav>
+<header id="home">
+<h1>Маленькая Колумбия</h1><div class="flag"></div>
+<p style="font-size:1.25rem">Кофейня на Толе би, 72. Эспрессо, раф, джезва, воронка и гейша.</p>
+<p><a class="btn" href="#menu">Выбрать кофе</a></p>
+<div class="grid"><div><h3>Альтернатива</h3>Аэропресс, джезва, воронка, гейша.</div><div><h3>Авторские напитки</h3>Раф поп корн, Е-тоники, аэротоник.</div><div><h3>Под ваш вкус</h3>Альтернативное молоко и дэкаф.</div></div>
+<div id="photos" class="grid" style="margin-top:20px"></div>
+</header>
+<section id="menu"><h2>Меню кофе</h2><div class="tabs" id="tabs"></div><div class="grid" id="coffee"></div>
+<h3 style="margin-top:32px">Еда</h3><div class="grid" id="food"></div></section>
+<section id="drinks"><h2>Чай, матча и какао</h2><div class="grid" id="other"></div></section>
+<section id="top"><h2>Популярное и рейтинг</h2><p>Подборка и оценки временные: замените их на данные кофейни.</p><div class="grid" id="best"></div></section>
+<section id="price"><h2>Прайс-лист</h2><table id="list"></table></section>
+<section id="reviews"><h2>Отзывы</h2><div class="grid" id="revs"></div><h3 style="margin-top:28px">Оставить отзыв</h3><input id="rName" placeholder="Ваше имя" aria-label="Ваше имя"><select id="rRate" class="btn" aria-label="Оценка"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><textarea id="rText" rows="3" placeholder="Ваш отзыв" aria-label="Ваш отзыв"></textarea><button class="btn" id="rSend">Отправить отзыв в WhatsApp</button><p id="rMsg" role="status"></p></section>
+<section id="map"><h2>Как добраться</h2><p id="addr"></p><p><a class="btn" id="gis" target="_blank" rel="noopener">Открыть карту 2ГИС и построить маршрут</a></p><p>В 2ГИС нажмите на адрес, затем «Проехать».</p></section>
+<section id="contacts"><h2>Контакты</h2><div id="info"></div></section>
+<div class="float"><button class="btn" id="cartBtn"></button><button class="btn" id="wa" style="background:#137a3d;color:#fff">WhatsApp</button></div>
+<dialog id="dlg"><h3>Ваш заказ</h3><div id="lines"></div><h3 id="total" style="margin-top:12px"></h3><input id="name" placeholder="Ваше имя"><textarea id="note" placeholder="Комментарий, время самовывоза"></textarea><p class="row"><button class="btn" id="send">Отправить в WhatsApp</button><button class="btn" id="close">Закрыть</button></p><p id="msg" role="status"></p><textarea id="copy" rows="6" hidden readonly></textarea></dialog>
+<script>
+// ===== РЕДАКТИРУЕМЫЕ ДАННЫЕ =====
+const SITE={
+ whatsapp:"77078763441",
+ phone:"+7 707 876-34-41",
+ address:"г. Алматы, ул. Толе би, 72",
+ hours:"Укажите график работы",
+ instagram:"", // полная ссылка
+ gis:"https://2gis.kz/almaty/search/"+encodeURIComponent("Толе би, 72"),
+ photos:[], // фото заведения: пути или data:URI
+ altMilk:600, decaf:1000
+};
+// [название, цена, описание, молочный (1), рейтинг, фото]
+const MENU={
+"Чёрный кофе":[["Эспрессо",800,"Короткий и насыщенный"],["Американо",800,"Эспрессо с горячей водой"]],
+"Холодный кофе":[["Айс американо",800,"Эспрессо, вода, лёд"],["Айс латте",1500,"Эспрессо, холодное молоко, лёд",1],["Эспрессо тоник",1500,"Эспрессо и тоник со льдом"]],
+"Авторский кофе":[["Раф поп корн",1800,"Сливочный раф со вкусом попкорна"],["Ванильный Раф",1800,"Эспрессо, сливки, ваниль"],["Ягодный Е-тоник",1500,"Тоник с ягодным вкусом"],["Абрикосовый Е-тоник",1500,"Тоник с абрикосовым вкусом"],["Вишнёвая джезва",1500,"Кофе в джезве с вишней"],["Аэротоник",2500,"Авторский тоник"]],
+"С молоком":[["Капучино маленький",1200,"Эспрессо и молочная пена",1],["Капучино большой",1500,"Большая порция капучино",1],["Латте",1500,"Мягкий, с большим количеством молока",1],["Флэт уайт",1200,"Выраженный кофейный вкус",1]],
+"Альтернатива":[["Аэропресс",1750,"Заваривание под давлением"],["Джезва",1750,"Кофе, сваренный в турке"],["Воронка",1750,"Фильтр-кофе ручного заваривания"],["Гейша",7000,"Редкий сорт арабики"]]
+};
+const OTHER={"Чаи":[["Зеленая матча латте",1500,"Матча с молоком",1],["Айс матча латте",1500,"Холодная матча с молоком",1]],"Какао":[["Какао",1000,"Горячий шоколадный напиток",1]]};
+const FOOD={}; // например {"Десерты":[["Название",0,"Описание"]]}
+const POPULAR=["Раф поп корн","Капучино большой","Эспрессо тоник"];
+// отзывы гостей
+const REVIEWS=["Вежливый, общительный бариста. Атмосфера супер домашняя и все те, кто приходят очень общительные и интересные люди. В целом для хорошей компании, интересных разговоров и вкусным ароматным кофе, сюда!!","Отличный кофе прям очень вкусный, стоит зайти специально, даже если не по дороге. Места внутри нет, все скорее на вынос, ну и ждем летника","Самая лучшая кофейня в городе, тут очень уютно и красиво! Попробуйте новые спешалы с черным тмином, это пушка бомба ракета"];
+// ================================
+const $=s=>document.querySelector(s),money=n=>n.toLocaleString('ru-RU')+' тг';
+const flat=(o,k)=>Object.entries(o).flatMap(([c,a])=>a.map(([n,p,d,m,r,img])=>({c,n,p,d,m,r,img,k})));
+const all=[...flat(MENU,'coffee'),...flat(OTHER,'other'),...flat(FOOD,'food')];
+let cart=[];try{cart=JSON.parse(localStorage.cart||'[]').filter(l=>all[l.i])}catch(e){}
+const card=x=>`<article class="item">${x.img?`<img class="pic" src="${x.img}" alt="${x.n}">`:''}<div class="in"><h3>${x.n}</h3><p>${x.d}</p><div class="row"><b>${money(x.p)}</b><button class="btn" data-add="${all.indexOf(x)}">Добавить</button></div></div></article>`;
+function show(c){$('#coffee').innerHTML=all.filter(x=>x.k=='coffee'&&(c=='Все'||x.c==c)).map(card).join('');$('#tabs').innerHTML=['Все',...Object.keys(MENU)].map(t=>`<button data-tab="${t}" class="${t==c?'on':''}">${t}</button>`).join('')}
+show('Все');
+$('#other').innerHTML=all.filter(x=>x.k=='other').map(card).join('');
+$('#food').innerHTML=all.filter(x=>x.k=='food').map(card).join('')||'<p>Меню еды пока не добавлено.</p>';
+$('#best').innerHTML=POPULAR.map(n=>all.find(x=>x.n==n)).filter(Boolean).map(x=>`<div class="item"><div class="in"><h3>${x.n}</h3><p>Оценка: ${x.r?x.r+' из 5':'пока нет'}</p><div class="row"><b>${money(x.p)}</b><button class="btn" data-add="${all.indexOf(x)}">Добавить</button></div></div></div>`).join('');
+$('#list').innerHTML=[...new Set(all.map(x=>x.c))].map(c=>`<tr><th colspan="2">${c}</th></tr>`+all.filter(x=>x.c==c).map(x=>`<tr><td>${x.n}</td><td>${money(x.p)}</td></tr>`).join('')).join('')+`<tr><th colspan="2">Дополнительно</th></tr><tr><td>Альтернативное молоко</td><td>+${money(SITE.altMilk)}</td></tr><tr><td>Дэкаф</td><td>+${money(SITE.decaf)}</td></tr>`;
+$('#photos').innerHTML=SITE.photos.map(p=>`<img class="pic" src="${p}" alt="Кофейня">`).join('');
+$('#addr').textContent=SITE.address;$('#gis').href=SITE.gis;
+$('#info').innerHTML=`<p>Телефон: ${SITE.phone}<br>Адрес: ${SITE.address}<br>График: ${SITE.hours}<br>Instagram: ${SITE.instagram?`<a href="${SITE.instagram}" target="_blank" rel="noopener">открыть</a>`:'не указан'}</p>`;
+const price=l=>all[l.i].p+(l.milk?SITE.altMilk:0)+(l.decaf?SITE.decaf:0);
+const sum=()=>cart.reduce((s,l)=>s+price(l)*l.q,0);
+function draw(){
+ try{localStorage.cart=JSON.stringify(cart)}catch(e){}
+ $('#cartBtn').textContent=`Корзина: ${cart.reduce((s,l)=>s+l.q,0)} · ${money(sum())}`;
+ $('#lines').innerHTML=cart.map((l,j)=>{const x=all[l.i],opt=(k,t)=>`<label><input type="checkbox" data-opt="${k}" data-j="${j}" ${l[k]?'checked':''}> ${t}</label> `;return `<div class="line"><div class="row"><b>${x.n}</b><span>${money(price(l)*l.q)}</span></div><div class="row"><span>${x.m?opt('milk','альт. молоко'):''}${x.k=='coffee'?opt('decaf','дэкаф'):''}</span><span><button class="btn" data-q="-1" data-j="${j}" aria-label="Меньше">−</button> ${l.q} <button class="btn" data-q="1" data-j="${j}" aria-label="Больше">+</button></span></div></div>`}).join('')||'<p>Корзина пуста. Добавьте напиток из меню.</p>';
+ $('#total').textContent='Итого: '+money(sum());$('#copy').hidden=true;$('#msg').textContent='';
+}
+const openWa=t=>window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t)}`,'_blank','noopener');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab)show(d.tab);
+ if(d.add){const l=cart.find(l=>l.i==d.add&&!l.milk&&!l.decaf);l?l.q++:cart.push({i:+d.add,q:1});draw();b.textContent='Добавлено';setTimeout(()=>b.textContent='Добавить',900)}
+ if(d.q){cart[d.j].q+=+d.q;if(cart[d.j].q<1)cart.splice(d.j,1);draw()}
+});
+$('#lines').onchange=e=>{const d=e.target.dataset;cart[d.j][d.opt]=e.target.checked;draw()};
+$('#cartBtn').onclick=()=>$('#dlg').showModal();$('#close').onclick=()=>$('#dlg').close();
+$('#wa').onclick=()=>{if(SITE.whatsapp)openWa('Здравствуйте!');else{$('#wa').textContent='Номер пока не указан'}};
+$('#send').onclick=()=>{
+ if(!cart.length){$('#msg').textContent='Сначала добавьте напиток.';return}
+ const t='Заказ:\n'+cart.map(l=>`${all[l.i].n}${l.milk?' (альт. молоко)':''}${l.decaf?' (дэкаф)':''} × ${l.q} = ${money(price(l)*l.q)}`).join('\n')+`\nИтого: ${money(sum())}\nИмя: ${$('#name').value}\nКомментарий: ${$('#note').value}`;
+ if(SITE.whatsapp)openWa(t);else{$('#copy').value=t;$('#copy').hidden=false;$('#msg').textContent='Номер WhatsApp не указан, заказ не отправлен. Текст заказа ниже.'}
+};
+draw();
+$('#revs').innerHTML=REVIEWS.map(t=>`<div class="item"><div class="in"><p>${t}</p></div></div>`).join('');
+$('#rSend').onclick=()=>{const t=$('#rText').value.trim();if(!t){$('#rMsg').textContent='Напишите текст отзыва.';return}openWa(`Отзыв\nИмя: ${$('#rName').value}\nОценка: ${$('#rRate').value} из 5\n${t}`);$('#rMsg').textContent='Отправьте сообщение в открывшемся WhatsApp.'};
+</script>
+</body>
+</html>
